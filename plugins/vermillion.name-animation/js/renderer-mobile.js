@@ -7,6 +7,9 @@ const THEMES = {
   gold: { dark:[5,6,12], glow:[38,29,42], ink:[150,88,37], light:[255,213,141] },
   chrome: { dark:[5,5,19], glow:[31,24,89], ink:[92,112,177], light:[222,236,255] },
   ember: { dark:[10,4,8], glow:[80,14,18], ink:[181,28,27], light:[255,110,67] },
+  terminal: { dark:[2,10,7], glow:[12,84,45], ink:[35,159,82], light:[166,255,188], accent:[62,255,121] },
+  synthwave: { dark:[12,5,32], glow:[106,23,119], ink:[236,95,145], light:[255,222,177], accent:[255,133,69] },
+  glitch: { dark:[6,7,22], glow:[30,55,78], ink:[48,183,211], light:[213,252,255], accent:[245,45,131] },
 };
 const WIDTH=320, HEIGHT=106, FRAMES=24, DELAY=80;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -83,7 +86,7 @@ export function renderMobileGif(options={}) {
   const theme=THEMES[style], t=textMask(text), x0=Math.floor((WIDTH-t.w)/2), y0=Math.floor((HEIGHT-t.h)/2)-4;
   const palette=[];
   // 64 background colors and eight antialiased coverage ramps.
-  for(let i=0;i<64;i++) palette.push(mix(theme.dark,theme.glow,i/63));
+  for(let i=0;i<64;i++) palette.push(theme.accent && i>=48 ? mix(theme.dark,theme.accent,(i-47)/16) : mix(theme.dark,theme.glow,i/(theme.accent?47:63)));
   for(let coverage=1;coverage<=8;coverage++) for(let i=0;i<24;i++) {
     const color=mix(theme.ink,theme.light,i/23);
     palette.push(mix(theme.dark,color,coverage/8));
@@ -94,6 +97,34 @@ export function renderMobileGif(options={}) {
     const phase=frame*Math.PI*2/FRAMES;
     for(let y=0;y<HEIGHT;y++) for(let x=0;x<WIDTH;x++) {
       const nx=(x-WIDTH/2)/(WIDTH/2), ny=(y-HEIGHT/2)/(HEIGHT/2);
+      if(style==='terminal') {
+        // CRT scan lines, a moving scan beam, and a framed command window.
+        let level=2+(y%3===0?3:0)+((y-frame*4+HEIGHT)%HEIGHT<3?9:0);
+        if((x===9||x===310)&&y>9&&y<96 || (y===9||y===96)&&x>=9&&x<=310) level=19;
+        if(y===17&&x>18&&x<94) level=15;
+        pixels[y*WIDTH+x]=level; continue;
+      }
+      if(style==='synthwave') {
+        // A striped sunset and animated perspective grid, not a palette swap.
+        const dx=x-160,dy=y-42, disk=dx*dx+dy*dy<32*32 && y<73;
+        let level=3+Math.round(8*(1-y/HEIGHT));
+        if(disk && (y<42 || (y+frame/3)%8<5)) level=48+clamp(Math.floor((72-y)/4),0,15);
+        if(y>=73) {
+          const depth=y-72, offset=(frame*1.6)%12;
+          const horizontal=(depth*depth/55+offset)%13<1.6;
+          const vertical=Math.abs(((x-160)*38/(depth+25)+2000)%32-16)<1.2;
+          level=horizontal||vertical ? 32 : 5;
+        }
+        pixels[y*WIDTH+x]=level; continue;
+      }
+      if(style==='glitch') {
+        // Offset scan bands and drifting blocks create a digital breakup.
+        let level=2+(y%4===0?3:0);
+        if((y+frame*7)%HEIGHT<3) level=14;
+        if(((x+frame*17)%137)<22 && ((y+frame*11)%71)<2) level=60;
+        if((x===13||x===306)&&y>15&&y<91) level=13;
+        pixels[y*WIDTH+x]=level; continue;
+      }
       const radial=Math.max(0,1-Math.sqrt(nx*nx+ny*ny*2));
       const ribbon=Math.exp(-Math.pow((ny-.10*Math.sin(nx*3+phase))/.40,2));
       const wave=Math.exp(-Math.pow((ny-.20*Math.sin(nx*4+phase))/.10,2));
@@ -111,11 +142,18 @@ export function renderMobileGif(options={}) {
     }
     for(let y=0;y<t.h;y++) for(let x=0;x<t.w;x++) {
       const cov=t.mask[y*t.w+x]; if(!cov) continue;
-      const xx=x+x0, yy=y+y0;
+      if(style==='terminal' && frame<16 && x>=t.w*(frame+1)/16) continue;
+      const shift=style==='glitch' && ((y+frame*5)%29<5) ? (frame%2?5:-5) : 0;
+      const xx=x+x0+shift, yy=y+y0;
       if(xx<0||xx>=WIDTH||yy<0||yy>=HEIGHT) continue;
+      if(style==='glitch' && shift && xx+3<WIDTH && cov>100) pixels[yy*WIDTH+xx+3]=61;
       const band=.5+.5*Math.cos((x/t.w*1.5-y/t.h*.25)*Math.PI*2-phase);
       const grad=clamp(Math.round(3+10*(1-y/t.h)+10*band),0,23);
       pixels[yy*WIDTH+xx]=64+(Math.min(8,Math.max(1,Math.round(cov*8/255)))-1)*24+grad;
+    }
+    if(style==='terminal' && frame<22 && frame%6<3) {
+      const cursor=Math.min(WIDTH-12,x0+Math.floor(t.w*Math.min(1,(frame+1)/16))+2);
+      for(let y=Math.max(11,y0+Math.floor(t.h*.20));y<Math.min(95,y0+Math.floor(t.h*.85));y++) for(let x=cursor;x<Math.min(WIDTH-10,cursor+3);x++) pixels[y*WIDTH+x]=63;
     }
     gif.writeFrame(pixels,WIDTH,HEIGHT,{palette,delay:delays[speed],repeat:0});
   }

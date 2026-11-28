@@ -104,7 +104,7 @@
       "author": "Vermillion <460603743390662666> (https://github.com/cheikhhachem \"GitHub\")",
       "icon": "ImageIcon",
       "channels": {
-        "latest": "0.1.2"
+        "latest": "0.2.0"
       },
       "versions": {
         "0.1.0": {
@@ -143,6 +143,22 @@
           "url": "https://cheikhhachem.github.io/valenced-plugins/dist/vermillion.name-animation@0.1.2.zip",
           "sha256": "2205ee53f3b8e3f26cc9164b90ea48624be5f25d3da64fb3f06e46c5c64d24e6",
           "size": 75298,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "vermillion.command-lib": {
+              "version": ">=1 <2"
+            }
+          }
+        },
+        "0.2.0": {
+          "url": "https://cheikhhachem.github.io/valenced-plugins/dist/vermillion.name-animation@0.2.0.zip",
+          "sha256": "d0e915870c8919750b495e31eeabfc9079eae9aee5363b1ddb97dad642a2cdc9",
+          "size": 75965,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"

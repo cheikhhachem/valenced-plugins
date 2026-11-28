@@ -22,7 +22,7 @@ const levels=new Set(font['86'][1]);
 assert.ok(levels.size>8, 'font must contain multiple antialiased coverage levels');
 
 const timings=[];
-for(const style of ['gold','chrome','ember']) {
+for(const style of ['gold','chrome','ember','terminal','synthwave','glitch']) {
   const start=performance.now();
   const result=render({text:'VERMILLION',style,includeBase64:true});
   timings.push(Math.round(performance.now()-start));

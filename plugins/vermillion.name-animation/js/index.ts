@@ -4,7 +4,7 @@ import { FileModule } from '@valenced/discord/native'
 import { renderMobileGif } from './renderer-mobile.js'
 import { deliverGif, UploadStatusError } from './delivery'
 
-const styles = ['gold', 'chrome', 'ember']
+const styles = ['gold', 'chrome', 'ember', 'terminal', 'synthwave', 'glitch']
 let unregister: (() => void) | undefined
 let active = false
 let generation = 0
