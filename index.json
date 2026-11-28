@@ -97,6 +97,33 @@
           }
         }
       }
+    },
+    "vermillion.name-animation": {
+      "name": "Name animation",
+      "description": "Generate a name GIF locally and preview before sending.",
+      "author": "Vermillion <460603743390662666> (https://github.com/cheikhhachem \"GitHub\")",
+      "icon": "ImageIcon",
+      "channels": {
+        "latest": "0.1.0"
+      },
+      "versions": {
+        "0.1.0": {
+          "url": "https://cheikhhachem.github.io/valenced-plugins/dist/vermillion.name-animation@0.1.0.zip",
+          "sha256": "6a934ed5c843eaf0e47669f8db0f41e4d80279b733a7b7600ee519450c33bb58",
+          "size": 74625,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "vermillion.command-lib": {
+              "version": ">=1 <2"
+            }
+          }
+        }
+      }
     }
   }
 }
