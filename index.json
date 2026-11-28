@@ -100,17 +100,33 @@
     },
     "vermillion.name-animation": {
       "name": "Name animation",
-      "description": "Generate a name GIF locally and preview before sending.",
+      "description": "Generate a name GIF locally and send it directly.",
       "author": "Vermillion <460603743390662666> (https://github.com/cheikhhachem \"GitHub\")",
       "icon": "ImageIcon",
       "channels": {
-        "latest": "0.1.0"
+        "latest": "0.1.1"
       },
       "versions": {
         "0.1.0": {
           "url": "https://cheikhhachem.github.io/valenced-plugins/dist/vermillion.name-animation@0.1.0.zip",
           "sha256": "6a934ed5c843eaf0e47669f8db0f41e4d80279b733a7b7600ee519450c33bb58",
           "size": 74625,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "vermillion.command-lib": {
+              "version": ">=1 <2"
+            }
+          }
+        },
+        "0.1.1": {
+          "url": "https://cheikhhachem.github.io/valenced-plugins/dist/vermillion.name-animation@0.1.1.zip",
+          "sha256": "0c0053d2a91bf74c9b3f06cdcc0cc7c90992d910810dce41f068ab65d4f46d44",
+          "size": 75263,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"

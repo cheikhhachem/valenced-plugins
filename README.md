@@ -34,7 +34,7 @@ Channel names are only shown if they are available to the client. The plugin can
 
 ### Name animation (experimental)
 
-Generate a name GIF on your phone, preview it, and choose whether to send it. Use `/nameanimation` and select Gold, Chrome, or Ember in the plugin settings. Requires Vermillion Command Lib. Phone compatibility and performance are not yet verified.
+Generate a name GIF on your phone and send it directly. Use `/nameanimation` and select Gold, Chrome, or Ember in the plugin settings. Requires Vermillion Command Lib. Phone compatibility and performance are not yet verified.
 
 ---
 
