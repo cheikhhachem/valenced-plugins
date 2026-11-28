@@ -47,7 +47,10 @@ export function createCommand(api: any) {
     if (!active || run !== generation) return
     stage = 'prepare'; record('prepare: started')
     const result = await deliverGif({
-     files: FileModule,
+     files: {
+      writeFile: (location, path, data, encoding) => FileModule.writeFile(location, path, data, encoding),
+      removeFile: (location, path) => FileModule.removeFile(location, path),
+     },
      onStage: next => { stage = next; record(`${next}: started`) },
      getToken: () => { if (!active || run !== generation) throw new Error('Plugin stopped'); const f = api.unscoped.modules.finders; const found = f.lookupModule(f.filters.withProps('getToken')); const store = Array.isArray(found) ? found[0] : null; return store?.getToken?.() },
      fetch: (url, init) => fetch(url, init), createFormData: () => new FormData(),

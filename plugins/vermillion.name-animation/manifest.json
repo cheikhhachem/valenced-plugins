@@ -5,7 +5,7 @@
   "description": "Generate a name GIF locally and send it directly.",
   "icon": "ImageIcon",
   "author": "Vermillion <460603743390662666> (https://github.com/cheikhhachem \"GitHub\")",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "dependencies": {
     "valenced.api": { "version": ">=1 <2" },
     "discord": { "version": "*" },
